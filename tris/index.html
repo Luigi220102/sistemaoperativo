@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulador ISO - Login</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="login-screen" class="screen active">
+    <div class="login-box">
+      <h2>Iniciar Sesión</h2>
+      <input type="text" id="login-user" placeholder="Usuario" />
+      <input type="password" id="login-pass" placeholder="Contraseña" />
+      <button id="btn-login">Entrar</button>
+      <p>¿No tienes cuenta? <span id="go-register">Registrarse</span></p>
+    </div>
+  </div>
+
+  <div id="register-screen" class="screen">
+    <div class="login-box">
+      <h2>Registro</h2>
+      <input type="text" id="reg-user" placeholder="Nuevo usuario" />
+      <input type="password" id="reg-pass" placeholder="Nueva contraseña" />
+      <button id="btn-register">Crear Cuenta</button>
+      <p>¿Ya tienes cuenta? <span id="go-login">Inicia Sesión</span></p>
+    </div>
+  </div>
+
+  <div id="desktop" class="hidden">
+    <img id="wallpaper" src="https://images.pexels.com/photos/841130/pexels-photo-841130.jpeg" />
+
+    <div id="taskbar">
+      <div id="start-btn">⦿ Inicio</div>
+      <div id="taskbar-apps"></div>
+      <div id="clock"></div>
+    </div>
+
+    <div id="start-menu" class="hidden">
+      <h3>Menú</h3>
+      <button class="start-option" onclick="openWindow('files')">Archivos</button>
+      <button class="start-option" onclick="openWindow('permissions')">Permisos</button>
+      <button class="start-option" onclick="openWindow('storage')">Almacenamiento</button>
+      <button class="start-option" onclick="openWindow('notes')">Notas</button>
+      <button class="start-option" onclick="logout()">Cerrar Sesión</button>
+    </div>
+
+    <div id="win-files" class="window hidden">
+      <div class="title-bar">Archivos <span class="close" onclick="closeWindow('files')">✖</span></div>
+      <div class="content">
+        <button onclick="createFile()">Nuevo Archivo</button>
+        <ul id="file-list"></ul>
+      </div>
+      <div id="context-menu" class="context-menu hidden">
+      <ul>
+        <li onclick="createFile()">📄 Nuevo Archivo</li>
+        <li onclick="alert('Función de fondo pendiente')">🖼️ Cambiar Fondo</li>
+        <li onclick="location.reload()">🔄 Reiniciar Sistema</li>
+      </ul>
+    </div>
+    <div id="context-menu" class="context-menu hidden">
+  <ul>
+    <li onclick="createFile()">📄 Nuevo Archivo</li>
+    <li onclick="alert('Fondo actualizado')">🖼️ Cambiar Fondo</li>
+    <li onclick="location.reload()">🔄 Reiniciar Sistema</li>
+  </ul>
+</div>
+    </div>
+
+    <div id="win-notes" class="window hidden">
+      <div class="title-bar">Notas <span class="close" onclick="closeWindow('notes')">✖</span></div>
+      <textarea id="notes-area" placeholder="Escribe aquí..."></textarea>
+    </div>
+
+    <div id="win-permissions" class="window hidden">
+      <div class="title-bar">Permisos <span class="close" onclick="closeWindow('permissions')">✖</span></div>
+      <div class="content">
+        <p>Configura permisos de archivos:</p>
+        <ul id="perm-list"></ul>
+      </div>
+    </div>
+
+    <div id="win-storage" class="window hidden">
+      <div class="title-bar">Almacenamiento <span class="close" onclick="closeWindow('storage')">✖</span></div>
+      <div class="content">
+        <p>Espacio usado:</p>
+        <div id="storage-used"></div>
+        <p>Espacio disponible:</p>
+        <div id="storage-free"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

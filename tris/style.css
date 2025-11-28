@@ -1,0 +1,324 @@
+/* =============================== */
+/*   ESTILO GENERAL TEMA NEGRO/GRIS  */
+/* =============================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+  color: #e5e5e5;
+}
+
+body {
+  background: #111;
+  overflow: hidden;
+}
+
+/* =============================== */
+/*          PANTALLAS LOGIN        */
+/* =============================== */
+
+.screen {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  transition: 0.3s;
+}
+
+.screen.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.login-box {
+  background: #1b1b1b;
+  padding: 25px;
+  width: 320px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px #000;
+}
+
+.login-box h2 {
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+.login-box input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #333;
+  color: white;
+}
+
+.login-box button {
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  border: none;
+  background: #444;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.login-box button:hover {
+  background: #666;
+}
+
+.login-box span {
+  color: #4aa3ff;
+  cursor: pointer;
+}
+
+/* =============================== */
+/*             ESCRITORIO          */
+/* =============================== */
+
+#desktop.hidden {
+  display: none;
+}
+
+#desktop img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.35);
+}
+
+/* =============================== */
+/*             TASKBAR             */
+/* =============================== */
+
+#taskbar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 50px;
+  background: #0d0d0d;
+  border-top: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+}
+
+#start-btn {
+  padding: 8px 16px;
+  background: #222;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+#start-btn:hover {
+  background: #444;
+}
+
+#clock {
+  font-size: 18px;
+  color: #fff;
+}
+
+/* =============================== */
+/*            START MENU           */
+/* =============================== */
+
+#start-menu {
+  position: absolute;
+  bottom: 50px;
+  left: 10px;
+  width: 220px;
+  background: #1a1a1a;
+  border: 2px solid #333;
+  border-radius: 10px;
+  padding: 15px;
+  box-shadow: 0 0 12px #000;
+}
+
+.start-option {
+  width: 100%;
+  margin: 6px 0;
+  background: #222;
+  border: none;
+  padding: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: 0.2s;
+}
+
+.start-option:hover {
+  background: #444;
+}
+
+.hidden {
+  display: none;
+}
+
+/* =============================== */
+/*              VENTANAS           */
+/* =============================== */
+
+.window {
+  width: 420px;
+  height: 300px;
+  background: #1b1b1b;
+  border: 2px solid #333;
+  border-radius: 10px;
+  position: absolute;
+  top: 120px;
+  left: 120px;
+  box-shadow: 0 0 15px #000;
+}
+
+.title-bar {
+  width: 100%;
+  background: #222;
+  padding: 10px;
+  border-bottom: 2px solid #333;
+  cursor: grab;
+  font-size: 15px;
+}
+
+.close {
+  float: right;
+  cursor: pointer;
+}
+
+.window .content {
+  padding: 12px;
+  overflow-y: auto;
+  height: calc(100% - 42px);
+}
+
+/* =============================== */
+/*         ARCHIVOS & LISTAS       */
+/* =============================== */
+
+#file-list li, #perm-list li {
+  background: #222;
+  padding: 8px;
+  margin: 5px 0;
+  border-radius: 6px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+}
+
+#file-list button {
+  padding: 5px 8px;
+  background: #444;
+  border: none;
+  border-radius: 6px;
+}
+
+#file-list button:hover {
+  background: #666;
+}
+
+#notes-area {
+  width: 100%;
+  height: 90%;
+  background: #222;
+  border: none;
+  border-radius: 10px;
+  padding: 10px;
+  color: white;
+}
+
+/* =============================== */
+/*        ALMACENAMIENTO BAR       */
+/* =============================== */
+
+#storage-used, #storage-free {
+  height: 22px;
+  background: #333;
+  border-radius: 6px;
+  margin: 8px 0;
+  position: relative;
+}
+
+#storage-used::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #ff4d4d;
+  width: var(--used, 0%);
+  border-radius: 6px;
+}
+
+#storage-free::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #4dff8a;
+  width: var(--free, 100%);
+  border-radius: 6px;
+}
+.context-menu {
+  position: absolute;
+  background: #2b2b2b;
+  border: 1px solid #444;
+  width: 180px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+  border-radius: 5px;
+  z-index: 9999;
+}
+.context-menu ul { list-style: none; padding: 5px 0; }
+.context-menu li {
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 14px;
+  color: white;
+}
+.context-menu li:hover { background: #0078d7; }
+/* =============================== */
+/* ESTILO MENU CONTEXTUAL    */
+/* =============================== */
+.context-menu {
+  position: absolute;
+  background: #2b2b2b;
+  border: 1px solid #555;
+  width: 160px;
+  box-shadow: 4px 4px 15px rgba(0,0,0,0.6);
+  border-radius: 6px;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.context-menu ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.context-menu li {
+  padding: 10px 15px;
+  cursor: pointer;
+  color: #fff;
+  font-size: 14px;
+  border-bottom: 1px solid #333;
+  transition: background 0.2s;
+}
+
+.context-menu li:last-child {
+  border-bottom: none;
+}
+
+.context-menu li:hover {
+  background: #0078d7; /* Azul tipo Windows */
+}
